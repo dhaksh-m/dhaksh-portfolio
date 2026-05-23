@@ -1,29 +1,55 @@
 "use client";
 
 import BootLoader from "@/components/loader/BootLoader";
+import HeroSection from "@/sections/home/HeroSection";
+import AboutSection from "@/sections/home/AboutSection";
+import ProfileSection from "@/sections/home/ProfileSection";
+import { motion } from "framer-motion";
 
 export default function Home() {
   return (
-    <main className="relative min-h-screen overflow-hidden bg-black text-white">
-      
+    <main className="relative overflow-hidden bg-black text-white">
+
       {/* Boot Animation */}
       <BootLoader />
 
-      {/* Ambient Background */}
+      {/* Background */}
       <div className="absolute inset-0 cinematic-bg" />
 
-      {/* Landing Page */}
-      <section className="relative z-10 h-screen flex flex-col items-center justify-center">
-        
-        <h1 className="text-7xl md:text-9xl font-black tracking-[0.4em] text-red-600">
-          DHAKSH
-        </h1>
-
-        <p className="mt-6 text-gray-400 tracking-[0.3em] text-sm md:text-lg">
-          CINEMATIC PORTFOLIO EXPERIENCE
-        </p>
-
+      {/* Ambient Glow */}
+      <motion.div
+  animate={{
+    x: [0, 40, -30, 0],
+    y: [0, -20, 30, 0],
+  }}
+  transition={{
+    duration: 12,
+    repeat: Infinity,
+    ease: "easeInOut",
+  }}
+  className="
+    absolute
+    top-[-200px]
+    left-1/2
+    -translate-x-1/2
+    w-[900px]
+    h-[900px]
+    bg-red-700/10
+    blur-3xl
+    rounded-full
+  "
+/>
+      {/* HERO */}
+      <section className="relative z-10 min-h-[85vh] flex items-center justify-center px-6">
+        <HeroSection />
       </section>
+
+      {/* ABOUT */}
+      <AboutSection />
+
+      {/* PROFILE SECTION */}
+      <ProfileSection />
+
     </main>
   );
 }
